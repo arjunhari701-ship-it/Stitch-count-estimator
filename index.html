@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CapBargain — Style 39-165 Embroidery Quote</title>
+<style>
+  :root{
+    --navy:#14355E; --navy-700:#0E2743; --navy-50:#EAF2FB;
+    --blue-text:#185FA5;
+    --red-sale:#8B1E2F; --red-price:#C1272D; --red-50:#FBEAEA;
+    --green-ok:#2E7D32; --green-50:#EAF3EA;
+    --amber-50:#FCF3E3; --amber-700:#8A5A0B;
+    --ink:#1F2430; --ink-soft:#68707C; --line:#E3E6EA;
+    --bg:#F7F8F8; --paper:#FFFFFF;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Helvetica,Arial,sans-serif; }
+
+  .topbar{background:var(--navy); color:#fff; font-size:12.5px; text-align:center; padding:7px;}
+  .site-header{ display:flex; align-items:center; justify-content:space-between; padding:14px 32px; border-bottom:1px solid var(--line); background:#fff; }
+  .logo{font-weight:800; font-size:20px; color:var(--navy); letter-spacing:-0.01em;}
+  .logo span{color:var(--red-sale);}
+  .call{font-size:12.5px; color:var(--ink-soft); text-align:right;}
+  .call b{display:block; color:var(--navy); font-size:13.5px;}
+  .breadcrumb{padding:14px 32px 0; font-size:12.5px; color:var(--ink-soft);}
+  .breadcrumb b{color:var(--blue-text); font-weight:600;}
+
+  .pdp{display:grid; grid-template-columns:460px 1fr; gap:36px; padding:20px 32px 60px; max-width:1180px; margin:0 auto;}
+  @media (max-width:900px){ .pdp{grid-template-columns:1fr;} }
+  .product-image{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; height:420px; position:relative; }
+  .sale-tag{ position:absolute; top:14px; left:14px; background:var(--red-sale); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:3px; }
+  .cap-swatch{width:230px; height:230px; border-radius:50%; background:radial-gradient(circle at 38% 32%, #9fc9a5, #6a9c72 70%);}
+  .brand-row{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .otto-tag{border:1.5px solid var(--red-sale); color:var(--red-sale); font-weight:800; font-size:12px; padding:3px 8px; border-radius:3px;}
+  .style-no{font-weight:700; font-size:15px;}
+  .rating{color:var(--ink-soft); font-size:13px;}
+  .product-title{font-size:16.5px; font-weight:500; margin:2px 0 14px;}
+  .price-row{ background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; font-size:13.5px; margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+  .price-row b{color:var(--red-price); font-size:15px;}
+  .msrp{text-decoration:line-through; color:var(--ink-soft);}
+  .deco-tabs{display:flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:20px;}
+  .deco-tabs button{ flex:1; padding:11px; background:#fff; border:none; border-right:1px solid var(--line); font-size:13.5px; font-weight:600; color:var(--ink-soft); cursor:pointer; }
+  .deco-tabs button:last-child{border-right:none;}
+  .deco-tabs button.active{background:var(--navy-50); color:var(--navy); box-shadow:inset 0 -2px 0 var(--navy);}
+  .cta-quote{ width:100%; padding:14px; background:var(--navy); color:#fff; border:none; border-radius:var(--radius); font-size:15px; font-weight:700; cursor:pointer; }
+  .cta-quote:hover{background:var(--navy-700);}
+  .cta-hint{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:8px;}
+
+  .scrim{ position:fixed; inset:0; background:rgba(15,20,30,.45); display:none; z-index:50; }
+  .scrim.open{display:block;}
+  .drawer{ position:fixed; top:0; right:-520px; width:500px; max-width:92vw; height:100%; background:var(--paper); box-shadow:-8px 0 30px rgba(0,0,0,.15); z-index:51; transition:right .28s ease; display:flex; flex-direction:column; }
+  .drawer.open{right:0;}
+  .drawer-head{ display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); }
+  .drawer-head h2{font-size:16.5px; margin:0; font-weight:700;}
+  .drawer-head .sub{font-size:12px; color:var(--ink-soft); margin-top:2px; font-weight:400;}
+  .close-btn{ background:none; border:none; font-size:20px; color:var(--ink-soft); cursor:pointer; line-height:1; padding:4px; }
+  .drawer-body{flex:1; overflow-y:auto; padding:20px 22px 100px;}
+
+  .step{margin-bottom:22px;}
+  .step-label{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.03em; margin-bottom:12px; }
+  .step-num{ width:20px; height:20px; border-radius:50%; background:var(--navy); color:#fff; font-size:11.5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  .mini-product{display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px;}
+  .mini-swatch{width:52px; height:52px; border-radius:50%; background:radial-gradient(circle at 38% 32%, #9fc9a5, #6a9c72 70%); flex-shrink:0;}
+  .mini-info{flex:1; font-size:13px;}
+  .mini-info .name{font-weight:600;}
+  .mini-info .color{color:var(--ink-soft); font-size:12px;}
+  .qty-input{width:64px; padding:6px; border:1px solid var(--line); border-radius:4px; font-size:13px; text-align:center;}
+
+  .placement-note{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-soft); background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:9px 11px; margin-bottom:12px; }
+  .placement-note b{color:var(--ink); font-weight:600;}
+
+  .dropzone{ border:1.5px dashed var(--line); border-radius:var(--radius); padding:26px 14px; text-align:center; cursor:pointer; min-height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:border-color .15s, background .15s; }
+  .dropzone.drag{border-color:var(--navy); background:var(--navy-50);}
+  .dropzone .hint{font-size:13px; color:var(--ink); font-weight:600; margin-top:8px;}
+  .dropzone .sub{font-size:11.5px; color:var(--ink-soft); margin-top:3px;}
+  #fileInput{display:none;}
+  .preview-wrap{position:relative; display:inline-block; max-width:100%;}
+  #previewImg{max-width:100%; max-height:190px; display:block; border-radius:4px;}
+  #overlayCanvas{position:absolute; top:0; left:0; pointer-events:none;}
+  .swap-link{font-size:12px; color:var(--blue-text); text-align:center; margin-top:8px; cursor:pointer; font-weight:600;}
+  #uploadError{display:none; color:var(--red-price); background:var(--red-50); border-radius:4px; padding:8px 10px; font-size:12px; margin-top:8px;}
+
+  .result-panel{border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-top:14px; display:none;}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:20px; margin-bottom:14px;}
+  .badge.pass{background:var(--green-50); color:var(--green-ok);}
+  .badge.fail{background:var(--amber-50); color:var(--amber-700);}
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .counter{font-family:"SF Mono",Consolas,Menlo,monospace; font-size:30px; font-weight:700; color:var(--navy-700); font-variant-numeric:tabular-nums;}
+  .counter-label{font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  .counter-range{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+
+  .price-box{ margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); }
+  .price-line{display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0;}
+  .price-line .k{color:var(--ink-soft);}
+  .price-line .v{font-weight:600; font-family:monospace;}
+  .price-total{ display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
+  .price-total .k{font-size:13.5px; font-weight:700;}
+  .price-total .v{font-size:20px; font-weight:800; color:var(--red-price); font-family:monospace;}
+  .price-sub{font-size:11px; color:var(--ink-soft); text-align:right; margin-top:2px;}
+
+  .stat-row{display:flex; justify-content:space-between; font-size:12.5px; padding:7px 0; border-top:1px solid var(--line);}
+  .stat-row .k{color:var(--ink-soft);}
+  .stat-row .v{font-weight:600; font-family:monospace;}
+
+  .flag-group{margin-top:10px;}
+  .flag-group h4{font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); margin:0 0 6px;}
+  .flag-list{margin:0; padding:0; list-style:none;}
+  .flag-list li{display:flex; justify-content:space-between; gap:10px; font-size:12px; padding:8px 10px; background:var(--amber-50); color:var(--amber-700); border-radius:4px; margin-bottom:5px;}
+  .flag-list li .v{font-family:monospace; font-weight:700;}
+
+  .drawer-foot{ position:sticky; bottom:0; background:#fff; border-top:1px solid var(--line); padding:16px 22px; display:flex; gap:10px; }
+  .btn-primary{flex:2; padding:13px; background:var(--navy); color:#fff; border:none; border-radius:4px; font-size:14px; font-weight:700; cursor:pointer;}
+  .btn-primary:hover{background:var(--navy-700);}
+  .btn-primary:disabled{background:#B9BEC7; cursor:not-allowed;}
+  .btn-secondary{flex:1; padding:13px; background:#fff; color:var(--navy); border:1px solid var(--navy); border-radius:4px; font-size:13.5px; font-weight:600; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="topbar">HAPPY 250th DEALS LIVE! &nbsp;·&nbsp; Free Shipping For Blank Orders Over $119*</div>
+<div class="site-header">
+  <div class="logo">Cap<span>Bargain</span>.com</div>
+  <div class="call">Talk to a live person:<b>1-888-868-8598</b></div>
+</div>
+<div class="breadcrumb">Home / <b>39-165 Polyester Foam Front High Crown Golf Style Mesh Back Caps</b></div>
+
+<div class="pdp">
+  <div class="product-image">
+    <span class="sale-tag">SALE</span>
+    <div class="cap-swatch"></div>
+  </div>
+  <div>
+    <div class="brand-row">
+      <span class="otto-tag">OTTO</span>
+      <span class="style-no">Style 39-165</span>
+      <span class="rating">★ 4.9 · 207 Reviews</span>
+    </div>
+    <div class="product-title">39-165 Polyester Foam Front High Crown Golf Style Mesh Back Caps</div>
+    <div class="price-row">
+      Buy More &amp; Save Up to 53% &nbsp;·&nbsp; MSRP <span class="msrp">$8.03</span> &nbsp; Price as low as <b>$3.75</b>
+    </div>
+    <div class="deco-tabs">
+      <button id="tabBlank">Blank</button>
+      <button id="tabEmbroidery" class="active">With Embroidery</button>
+      <button id="tabHeat">With Heat Transfer</button>
+    </div>
+    <button class="cta-quote" id="openDrawerBtn">Get Instant Embroidery Price</button>
+    <div class="cta-hint">No sign-in needed to see your price and stitch count</div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <h2>Embroidery Estimate</h2>
+      <div class="sub">Style 39-165 · 091 - Cactus Green</div>
+    </div>
+    <button class="close-btn" id="closeDrawerBtn">✕</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="step">
+      <div class="step-label"><span class="step-num">1</span>Your product</div>
+      <div class="mini-product">
+        <div class="mini-swatch"></div>
+        <div class="mini-info">
+          <div class="name">39-165 Trucker Cap</div>
+          <div class="color">091 - Cactus Green · Adult</div>
+        </div>
+        <input type="number" class="qty-input" id="qtyInput" value="24" min="1">
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><span class="step-num">2</span>Upload your logo</div>
+
+      <div class="placement-note">
+        <span>Placement</span><b>Centered, front panel</b>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div id="dzEmpty">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#68707C" stroke-width="1.6"><path d="M12 15V3m0 0l4 4m-4-4L8 7"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+          <div class="hint">Click or drag your logo here</div>
+          <div class="sub">PNG or JPG — a vector file (AI/EPS/PDF) gives a sharper estimate</div>
+        </div>
+        <div class="preview-wrap" id="previewWrap" style="display:none;">
+          <img id="previewImg" alt="Uploaded logo preview">
+          <canvas id="overlayCanvas"></canvas>
+        </div>
+      </div>
+      <div class="swap-link" id="swapLink" style="display:none;">Use a different file</div>
+      <div id="uploadError"></div>
+      <input type="file" id="fileInput" accept="image/png, image/jpeg, .png, .jpg, .jpeg">
+
+      <div class="result-panel" id="resultPanel">
+        <div class="badge" id="qualBadge"><span class="dot"></span><span id="qualText"></span></div>
+
+        <div class="counter" id="stitchCount">0</div>
+        <div class="counter-label">Estimated stitch count</div>
+        <div class="counter-range" id="stitchRange"></div>
+
+        <div class="price-box">
+          <div class="price-line"><span class="k">Per-piece price (<span id="tierLabel">—</span>)</span><span class="v" id="unitPrice">—</span></div>
+          <div class="price-line"><span class="k">Digitizing / setup fee</span><span class="v" id="setupFeeLine">—</span></div>
+          <div class="price-line" id="extraStitchLine" style="display:none;"><span class="k">Extra stitches over 8,000</span><span class="v" id="extraStitchVal">—</span></div>
+          <div class="price-total">
+            <span class="k">Estimated order total</span>
+            <span class="v" id="orderTotal">$0.00</span>
+          </div>
+          <div class="price-sub" id="effectiveUnit"></div>
+        </div>
+
+        <div class="stat-row"><span class="k">Design size (auto, max 4.5"×2.5")</span><span class="v" id="statSize">—</span></div>
+        <div class="stat-row"><span class="k">Thread colors</span><span class="v" id="statColors">—</span></div>
+
+        <div class="flag-group">
+          <h4>Text / detail height — min 0.5mm</h4>
+          <ul class="flag-list" id="heightFlagList"></ul>
+          <div id="heightFlagNone" style="font-size:12px;color:var(--green-ok);">No elements below minimum height</div>
+        </div>
+        <div class="flag-group">
+          <h4>Line thickness — min 1mm</h4>
+          <ul class="flag-list" id="thicknessFlagList"></ul>
+          <div id="thicknessFlagNone" style="font-size:12px;color:var(--green-ok);">No lines below minimum thickness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot">
+    <button class="btn-secondary">Save &amp; Email Me</button>
+    <button class="btn-primary" disabled id="submitBtn">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+const MM_PER_INCH = 25.4;
+const FILL_DENSITY_PER_MM2 = 1.4;
+const OUTLINE_STITCH_LEN_MM = 3;
+const OUTLINE_FACTOR = 1.4;
+const COLOR_OVERHEAD_STITCHES = 150;
+const MIN_HEIGHT_MM = 0.5;
+const MIN_THICKNESS_MM = 1.0;
+const NOISE_PX_AREA = 4;
+const WORKING_MAX_DIM = 700;
+const MAX_DESIGN_W_IN = 4.5;
+const MAX_DESIGN_H_IN = 2.5;
+const INCLUDED_STITCHES = 8000;
+const EXTRA_FEE_PER_1000 = 6;
+
+const PRICE_TIERS = [
+  {minQty:1,   price:15.35, setup:22.95, label:'1+'},
+  {minQty:12,  price:10.04, setup:22.95, label:'12+'},
+  {minQty:24,  price:8.99,  setup:0,     label:'24+'},
+  {minQty:48,  price:8.30,  setup:0,     label:'48+'},
+  {minQty:144, price:7.35,  setup:0,     label:'144+'},
+];
+
+let uploadedImg = null;
+let lastStitchTotal = null;
+let workingCanvas = document.createElement('canvas');
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const dzEmpty = document.getElementById('dzEmpty');
+const previewWrap = document.getElementById('previewWrap');
+const previewImg = document.getElementById('previewImg');
+const overlayCanvas = document.getElementById('overlayCanvas');
+const swapLink = document.getElementById('swapLink');
+const submitBtn = document.getElementById('submitBtn');
+const qtyInput = document.getElementById('qtyInput');
+
+document.getElementById('openDrawerBtn').addEventListener('click', () => {
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+});
+document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+document.getElementById('scrim').addEventListener('click', closeDrawer);
+function closeDrawer(){
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+dropzone.addEventListener('click', () => fileInput.click());
+swapLink.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+['dragover','dragenter'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('drag'); }));
+dropzone.addEventListener('drop', e => { if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => { if(e.target.files[0]) handleFile(e.target.files[0]); });
+qtyInput.addEventListener('input', () => { if(lastStitchTotal!==null) updatePricingDisplay(lastStitchTotal); });
+
+function showUploadError(msg){
+  const el = document.getElementById('uploadError');
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+}
+
+function handleFile(file){
+  showUploadError('');
+  const isImage = file.type.startsWith('image/') || /\.(png|jpe?g)$/i.test(file.name);
+  if(!isImage){ showUploadError("That file doesn't look like a PNG or JPEG. Try a different file."); return; }
+  const reader = new FileReader();
+  reader.onerror = () => showUploadError("Couldn't read that file. Try a different image.");
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onerror = () => showUploadError("The browser couldn't decode that image. Try re-exporting as PNG.");
+    img.onload = () => {
+      uploadedImg = img;
+      previewImg.src = e.target.result;
+      dzEmpty.style.display = 'none';
+      previewWrap.style.display = 'inline-block';
+      swapLink.style.display = 'block';
+      overlayCanvas.width = 0; overlayCanvas.height = 0;
+      runAnalysis();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function computeDesignSize(imgW, imgH){
+  const r = imgW / imgH;
+  let wIn = MAX_DESIGN_W_IN, hIn = MAX_DESIGN_W_IN / r;
+  if(hIn > MAX_DESIGN_H_IN){ hIn = MAX_DESIGN_H_IN; wIn = MAX_DESIGN_H_IN * r; }
+  return {wIn, hIn};
+}
+
+function getTier(qty){
+  let tier = PRICE_TIERS[0];
+  for(const t of PRICE_TIERS){ if(qty >= t.minQty) tier = t; }
+  return tier;
+}
+
+function computePricing(qty, stitches){
+  qty = Math.max(1, Math.round(qty) || 1);
+  const tier = getTier(qty);
+  let extraThousands = 0, extraFee = 0;
+  if(stitches > INCLUDED_STITCHES){
+    extraThousands = Math.ceil((stitches - INCLUDED_STITCHES) / 1000);
+    extraFee = extraThousands * EXTRA_FEE_PER_1000;
+  }
+  const setupFee = tier.setup;
+  const totalOneTime = setupFee + extraFee;
+  const piecesCost = qty * tier.price;
+  const orderTotal = piecesCost + totalOneTime;
+  const effectivePerPiece = orderTotal / qty;
+  return { tier, qty, extraThousands, extraFee, setupFee, totalOneTime, piecesCost, orderTotal, effectivePerPiece };
+}
+
+function updatePricingDisplay(stitches){
+  const qty = parseInt(qtyInput.value, 10) || 1;
+  const p = computePricing(qty, stitches);
+  document.getElementById('tierLabel').textContent = p.tier.label + ' qty';
+  document.getElementById('unitPrice').textContent = '$' + p.tier.price.toFixed(2);
+  document.getElementById('setupFeeLine').textContent = p.setupFee > 0 ? ('$' + p.setupFee.toFixed(2)) : 'Free (qty 24+)';
+  const extraLine = document.getElementById('extraStitchLine');
+  if(p.extraFee > 0){
+    extraLine.style.display = 'flex';
+    document.getElementById('extraStitchVal').textContent = `+$${p.extraFee.toFixed(2)} (${p.extraThousands}k over 8,000)`;
+  } else {
+    extraLine.style.display = 'none';
+  }
+  document.getElementById('orderTotal').textContent = '$' + p.orderTotal.toFixed(2);
+  document.getElementById('effectiveUnit').textContent = `≈ $${p.effectivePerPiece.toFixed(2)} per cap, ${p.qty} pcs`;
+}
+
+function runAnalysis(){
+  try{
+    const img = uploadedImg;
+    const {wIn: designWIn, hIn: designHIn} = computeDesignSize(img.width, img.height);
+
+    const scale = Math.min(1, WORKING_MAX_DIM / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    workingCanvas.width = w; workingCanvas.height = h;
+    const ctx = workingCanvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+
+    let hasAlpha = false;
+    for(let i = 3; i < data.length; i += 4 * 37){ if(data[i] < 250){ hasAlpha = true; break; } }
+
+    const corners = [ [0,0], [w-1,0], [0,h-1], [w-1,h-1] ];
+    let bgR=0,bgG=0,bgB=0;
+    corners.forEach(([cx,cy]) => { const idx=(cy*w+cx)*4; bgR+=data[idx]; bgG+=data[idx+1]; bgB+=data[idx+2]; });
+    bgR/=4; bgG/=4; bgB/=4;
+    const COLOR_DIST_THRESH = 32;
+
+    const mask = new Uint8Array(w*h);
+    for(let p=0; p<w*h; p++){
+      const idx = p*4;
+      if(hasAlpha){ mask[p] = data[idx+3] > 128 ? 1 : 0; }
+      else {
+        const dr=data[idx]-bgR, dg=data[idx+1]-bgG, db=data[idx+2]-bgB;
+        mask[p] = Math.sqrt(dr*dr+dg*dg+db*db) > COLOR_DIST_THRESH ? 1 : 0;
+      }
+    }
+
+    // connected components with per-pixel labels
+    const visited = new Uint8Array(w*h);
+    const labels = new Int32Array(w*h).fill(-1);
+    const components = [];
+    const stack = new Int32Array(w*h);
+    for(let start=0; start<w*h; start++){
+      if(!mask[start] || visited[start]) continue;
+      const compId = components.length;
+      let sp = 0; stack[sp++] = start; visited[start] = 1;
+      let minX=w, maxX=-1, minY=h, maxY=-1, area=0;
+      while(sp > 0){
+        const p = stack[--sp];
+        const x = p % w, y = (p / w) | 0;
+        area++; labels[p] = compId;
+        if(x<minX) minX=x; if(x>maxX) maxX=x;
+        if(y<minY) minY=y; if(y>maxY) maxY=y;
+        const nbrs = [[x-1,y],[x+1,y],[x,y-1],[x,y+1]];
+        for(const [nx,ny] of nbrs){
+          if(nx<0||nx>=w||ny<0||ny>=h) continue;
+          const np = ny*w+nx;
+          if(mask[np] && !visited[np]){ visited[np]=1; stack[sp++]=np; }
+        }
+      }
+      components.push({minX,maxX,minY,maxY,area,heightPx:maxY-minY+1,widthPx:maxX-minX+1});
+    }
+
+    const targetWidthMm = designWIn * MM_PER_INCH;
+    const pxPerMm = w / targetWidthMm;
+
+    const significant = components.map((c,i) => ({...c, id:i}))
+      .filter(c => c.area >= NOISE_PX_AREA && !(c.widthPx > w*0.97 && c.heightPx > h*0.97));
+
+    // distance transform (4-connected BFS from boundary)
+    const dist = new Int16Array(w*h);
+    const queue = new Int32Array(w*h);
+    let qHead=0, qTail=0;
+    for(let p=0; p<w*h; p++){
+      if(!mask[p]) continue;
+      const x=p%w, y=(p/w)|0;
+      const isBoundary = x===0||x===w-1||y===0||y===h-1 || !mask[p-1]||!mask[p+1]||!mask[p-w]||!mask[p+w];
+      if(isBoundary){ dist[p]=1; queue[qTail++]=p; }
+    }
+    while(qHead<qTail){
+      const p = queue[qHead++];
+      const x=p%w, y=(p/w)|0;
+      const d=dist[p];
+      const nbrs=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]];
+      for(const [nx,ny] of nbrs){
+        if(nx<0||nx>=w||ny<0||ny>=h) continue;
+        const np=ny*w+nx;
+        if(mask[np] && dist[np]===0){ dist[np]=d+1; queue[qTail++]=np; }
+      }
+    }
+    // ridge (local-max) minimum per component -> thinness proxy
+    const ridgeMin = new Array(components.length).fill(Infinity);
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
+        const p=y*w+x;
+        if(!mask[p]) continue;
+        const L = labels[p];
+        if(L<0) continue;
+        const d = dist[p];
+        let isLocalMax = true;
+        const nbrs=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]];
+        for(const [nx,ny] of nbrs){
+          if(nx<0||nx>=w||ny<0||ny>=h) continue;
+          const np=ny*w+nx;
+          if(mask[np] && dist[np]>d){ isLocalMax=false; break; }
+        }
+        if(isLocalMax && d<ridgeMin[L]) ridgeMin[L]=d;
+      }
+    }
+
+    const heightFlags = [];
+    const thicknessFlags = [];
+    significant.forEach(c => {
+      const heightMm = c.heightPx / pxPerMm;
+      if(heightMm < MIN_HEIGHT_MM) heightFlags.push({...c, valueMm: heightMm});
+      const rMin = ridgeMin[c.id];
+      const thinPx = rMin === Infinity ? Math.min(c.widthPx, c.heightPx) : Math.max(1, 2*rMin - 1);
+      const thinMm = thinPx / pxPerMm;
+      if(thinMm < MIN_THICKNESS_MM) thicknessFlags.push({...c, valueMm: thinMm});
+    });
+    heightFlags.sort((a,b)=>a.valueMm-b.valueMm);
+    thicknessFlags.sort((a,b)=>a.valueMm-b.valueMm);
+
+    // area / perimeter / color for stitch estimate
+    let totalArea = 0, edgeCount = 0;
+    for(let y=0; y<h; y++){
+      for(let x=0; x<w; x++){
+        const p = y*w+x;
+        if(!mask[p]) continue;
+        totalArea++;
+        if(x===0||x===w-1||y===0||y===h-1 || !mask[p-1] || !mask[p+1] || !mask[p-w] || !mask[p+w]) edgeCount++;
+      }
+    }
+    const areaMm2 = totalArea / (pxPerMm*pxPerMm);
+    const perimeterMm = (edgeCount / pxPerMm) * 0.85;
+
+    const colorBuckets = new Map();
+    for(let p=0; p<w*h; p++){
+      if(!mask[p]) continue;
+      const idx = p*4;
+      const key = [Math.round(data[idx]/32), Math.round(data[idx+1]/32), Math.round(data[idx+2]/32)].join(',');
+      colorBuckets.set(key, (colorBuckets.get(key)||0)+1);
+    }
+    const colorThreshold = totalArea * 0.012;
+    let colorCount = 0;
+    colorBuckets.forEach(v => { if(v > colorThreshold) colorCount++; });
+    colorCount = Math.max(1, colorCount);
+
+    const fillStitches = areaMm2 * FILL_DENSITY_PER_MM2;
+    const outlineStitches = (perimeterMm / OUTLINE_STITCH_LEN_MM) * OUTLINE_FACTOR * 3;
+    const colorStitches = colorCount * COLOR_OVERHEAD_STITCHES;
+    const total = Math.round(fillStitches + outlineStitches + colorStitches);
+    const low = Math.round(total*0.8), high = Math.round(total*1.2);
+    const qualifies = heightFlags.length === 0 && thicknessFlags.length === 0;
+
+    renderResults({ total, low, high, colorCount, designWIn, designHIn, qualifies, heightFlags, thicknessFlags, w, h, pxPerMm });
+  } catch(err){
+    showUploadError('Analysis failed: ' + err.message);
+    console.error(err);
+  }
+}
+
+function renderResults(r){
+  document.getElementById('resultPanel').style.display = 'block';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Add to Cart';
+
+  const badge = document.getElementById('qualBadge');
+  const badgeText = document.getElementById('qualText');
+  badge.className = 'badge ' + (r.qualifies ? 'pass' : 'fail');
+  badgeText.textContent = r.qualifies ? 'Qualified for embroidery' : 'Needs review — detail too small';
+
+  document.getElementById('stitchCount').textContent = r.total.toLocaleString();
+  document.getElementById('stitchRange').textContent = `Range: ${r.low.toLocaleString()}–${r.high.toLocaleString()} stitches`;
+  document.getElementById('statSize').textContent = `${r.designWIn.toFixed(2)}" × ${r.designHIn.toFixed(2)}"`;
+  document.getElementById('statColors').textContent = r.colorCount;
+
+  lastStitchTotal = r.total;
+  updatePricingDisplay(r.total);
+
+  const hList = document.getElementById('heightFlagList');
+  const hNone = document.getElementById('heightFlagNone');
+  hList.innerHTML = '';
+  if(r.heightFlags.length){
+    hNone.style.display = 'none';
+    r.heightFlags.slice(0,5).forEach(c => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>Small element detected</span><span class="v">${c.valueMm.toFixed(2)} mm tall</span>`;
+      hList.appendChild(li);
+    });
+  } else { hNone.style.display = 'block'; }
+
+  const tList = document.getElementById('thicknessFlagList');
+  const tNone = document.getElementById('thicknessFlagNone');
+  tList.innerHTML = '';
+  if(r.thicknessFlags.length){
+    tNone.style.display = 'none';
+    r.thicknessFlags.slice(0,5).forEach(c => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>Thin line detected</span><span class="v">${c.valueMm.toFixed(2)} mm thick</span>`;
+      tList.appendChild(li);
+    });
+  } else { tNone.style.display = 'block'; }
+
+  drawOverlay(r);
+}
+
+function drawOverlay(r){
+  const displayedW = previewImg.clientWidth, displayedH = previewImg.clientHeight;
+  overlayCanvas.width = displayedW; overlayCanvas.height = displayedH;
+  overlayCanvas.style.width = displayedW + 'px'; overlayCanvas.style.height = displayedH + 'px';
+  const octx = overlayCanvas.getContext('2d');
+  octx.clearRect(0,0,displayedW,displayedH);
+  const scaleX = displayedW / r.w, scaleY = displayedH / r.h;
+  octx.lineWidth = 2;
+  octx.strokeStyle = '#C1272D';
+  r.heightFlags.forEach(c => octx.strokeRect(c.minX*scaleX-3, c.minY*scaleY-3, (c.widthPx*scaleX)+6, (c.heightPx*scaleY)+6));
+  octx.strokeStyle = '#8A5A0B';
+  r.thicknessFlags.forEach(c => octx.strokeRect(c.minX*scaleX-3, c.minY*scaleY-3, (c.widthPx*scaleX)+6, (c.heightPx*scaleY)+6));
+}
+</script>
+</body>
+</html>
